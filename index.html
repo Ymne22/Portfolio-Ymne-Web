@@ -1433,7 +1433,7 @@
         ['GRAPHICS & SHADERS', ['HLSL / GLSL', 'Lighting', 'Post-Processing'], 'Designing, modifying, and optimizing custom shaders to meet specific client requirements. Focus on rendering pipelines, lighting models, shading techniques, and mathematical computations to achieve the desired visual quality and performance.', ['Custom render pipeline', 'SSGI, SSR, SSAO & volumetric rendering stacks', 'Open-source tools & editor utilities'], 'shader-works.html'],
         ['ARTWORKS', ['2D', 'Concept Art', 'Animation'], 'Visual assets for games and illustration works, including character sprites, concept designs, keyframes, and 2D frame animation.', ['Character sprites & visual designs', 'Concept illustration & background work', '2D animation cuts & layouts'], 'artworks.html']];
       const esc = s => s.replace(/&/g, '&amp;');
-      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .1 });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .1 });
 
       const JA = {
         title: 'YMNE',
@@ -1458,7 +1458,7 @@
       const renderFs = () => {
         $$('.fs').forEach(el => {
           const i = +el.dataset.i, base = W[i], ja = lang === 'ja', w = ja ? WJ[i] : base;
-          el.innerHTML = `<img class="bg" src="${el.dataset.img}" alt="${esc(base[0])}"><div class="ov"></div><div class="pn rv in"><div class="no">WORKS 0${i + 1}</div><h3>${esc(w[0])}</h3><div class="chips">${w[1].map(c => `<span class="chip">${c}</span>`).join('')}</div><p>${w[2]}</p><ul>${w[3].map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="btn-all" href="${base[4]}"><span>${ja ? JA.see : EN.see}</span><b>→</b></a></div>`;
+          el.innerHTML = `<img class="bg" src="${el.dataset.img}" alt="${esc(base[0])}"><div class="ov"></div><div class="pn rv"><div class="no">WORKS 0${i + 1}</div><h3>${esc(w[0])}</h3><div class="chips">${w[1].map(c => `<span class="chip">${c}</span>`).join('')}</div><p>${w[2]}</p><ul>${w[3].map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="btn-all" href="${base[4]}"><span>${ja ? JA.see : EN.see}</span><b>→</b></a></div>`;
           io.observe($('.pn', el));
         });
       };

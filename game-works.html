@@ -7,7 +7,7 @@
   <title>YMNE GAMEWORKS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Jost:wght@300;400;500;600&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Jost:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0"
@@ -273,6 +273,46 @@
       transition: background .3s, color .3s, border-color .3s;
     }
 
+    .hbtn.lang {
+      width: auto;
+      min-width: 42px;
+      padding: 0 14px;
+      font-size: 11px;
+      letter-spacing: .08em
+    }
+
+    .hbtn.lang b {
+      font-weight: 600;
+      opacity: .4;
+      transition: opacity .3s
+    }
+
+    .hbtn.lang b.on {
+      opacity: 1
+    }
+
+    .hbtn.lang i {
+      font-style: normal;
+      opacity: .4;
+      margin: 0 1px
+    }
+
+    html[lang="ja"] body,
+    html[lang="ja"] .chip,
+    html[lang="ja"] .btn-all,
+    html[lang="ja"] .page-tag,
+    html[lang="ja"] .filter-label,
+    html[lang="ja"] .nda-note,
+    html[lang="ja"] .side,
+    html[lang="ja"] footer {
+      font-family: 'Jost', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif
+    }
+
+    html[lang="ja"] .menu a b {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+      font-weight: 700
+    }
+
     .hbtn:hover {
       background: var(--ink);
       color: var(--bg);
@@ -473,6 +513,27 @@
 
     .page-head {
       margin-bottom: clamp(40px, 6vw, 80px);
+    }
+
+    .nda-note {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid rgba(220, 38, 38, .35);
+      border-left: 3px solid #dc2626;
+      background: rgba(220, 38, 38, .08);
+      padding: 14px 18px;
+      margin-bottom: clamp(28px, 4vw, 48px);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .nda-note .material-symbols-outlined {
+      font-size: 18px;
+      color: #dc2626;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .page-tag {
@@ -934,24 +995,6 @@
       background: #f59e0b;
     }
 
-    .panel-tasks {
-      list-style: none;
-      margin: 18px 0;
-    }
-
-    .panel-tasks li {
-      font-size: 13px;
-      line-height: 1.7;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      gap: 10px;
-    }
-
-    .panel-tasks li::before {
-      content: '→';
-      color: var(--ink);
-    }
 
     .panel-specs {
       display: grid;
@@ -1126,7 +1169,7 @@
       <svg viewBox="0 0 24 24">
         <path d="M19 12H5M12 19l-7-7 7-7" />
       </svg>
-      <span>Main</span>
+      <span data-t="back">Main</span>
     </a>
     <div class="nav-actions">
       <button class="hbtn theme" id="theme" aria-label="Toggle theme">
@@ -1139,51 +1182,57 @@
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
         </svg>
       </button>
+      <button class="hbtn lang" id="lang" aria-label="Language / 言語"><b class="on" data-l="en">EN</b><i>/</i><b
+          data-l="ja">日本語</b></button>
       <button class="hbtn" id="burger" aria-label="Menu"><span class="burger"><i></i><i></i></span></button>
     </div>
   </header>
 
   <div class="menu" id="menu">
-    <a href="index.html"><em>01</em><b>MAIN</b></a>
-    <a href="game-works.html"><em>02</em><b>GAMEWORKS</b></a>
-    <a href="shader-works.html"><em>03</em><b>SHADER WORKS</b></a>
-    <a href="artworks.html"><em>04</em><b>ARTWORKS</b></a>
+    <a href="index.html"><em>01</em><b data-t="mMain">MAIN</b></a>
+    <a href="game-works.html"><em>02</em><b data-t="mGame">GAMEWORKS</b></a>
+    <a href="shader-works.html"><em>03</em><b data-t="mShader">SHADER WORKS</b></a>
+    <a href="artworks.html"><em>04</em><b data-t="mArt">ARTWORKS</b></a>
   </div>
 
   <div class="side l"><span id="cI">01</span> <span>/</span> <span id="tI">01</span></div>
-  <div class="side r">Scroll Down <div class="prog"><i id="sprog"></i></div>
+  <div class="side r"><span data-t="scrollDown">Scroll Down</span> <div class="prog"><i id="sprog"></i></div>
   </div>
 
   <nav id="yearNav" aria-label="Years"></nav>
 
   <main>
+    <div class="nda-note rv">
+      <span class="material-symbols-outlined">lock</span>
+      <p data-t="nda">All official and personal work is listed here, but some freelance work is uncredited or under NDA, so not every project is shown.</p>
+    </div>
     <section class="page-head rv">
-      <p class="page-tag">Development &amp; Porting</p>
-      <h1 class="page-title">GAMEWORKS</h1>
+      <p class="page-tag" data-t="tag">Development &amp; Porting</p>
+      <h1 class="page-title" data-t="h1">GAMEWORKS</h1>
       <div class="filter-bar">
-        <span class="filter-label">Platform</span>
+        <span class="filter-label" data-t="platform">Platform</span>
         <div class="chips-group" id="fPlat">
-          <button class="chip on" data-val="all">All</button>
+          <button class="chip on" data-val="all" data-t="all">All</button>
           <button class="chip" data-val="switch">Switch 1/2</button>
           <button class="chip" data-val="ps">PlayStation 5</button>
           <button class="chip" data-val="xbox">Xbox Series X/S</button>
           <button class="chip" data-val="pc">PC / Steam</button>
-          <button class="chip" data-val="mobile">Mobile</button>
+          <button class="chip" data-val="mobile" data-t="mobile">Mobile</button>
           <button class="chip" data-val="vr">VR</button>
         </div>
       </div>
     </section>
 
     <div id="years"></div>
-    <p id="empty" class="hidden">No works match this filter.</p>
+    <p id="empty" class="hidden" data-t="empty">No works match this filter.</p>
   </main>
 
   <footer>
     <div>
-      <small>© 2026 YMNE. All rights reserved. All trademarks, logos, and brand names are the property of their
+      <small data-t="legal">© 2026 YMNE. All rights reserved. All trademarks, logos, and brand names are the property of their
         respective owners. Use of these marks does not imply endorsement or affiliation.</small>
     </div>
-    <a href="#top" id="backToTop">Back to top ↑</a>
+    <a href="#top" id="backToTop" data-t="top">Back to top ↑</a>
   </footer>
 
   <div id="overlay"></div>
@@ -1193,6 +1242,42 @@
     (() => {
       const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
       const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const JA = {
+        title: 'YMNE ゲーム制作',
+        back: 'ホーム', mMain: 'ホーム', mGame: 'ゲーム制作', mShader: 'シェーダー作品', mArt: 'イラスト',
+        scrollDown: 'スクロール', tag: '開発・移植', h1: 'ゲーム制作', platform: 'プラットフォーム', all: 'すべて', mobile: 'モバイル',
+        empty: 'このフィルターに一致する作品はありません。',
+        nda: '公式案件および個人制作はすべてここに掲載していますが、フリーランス案件の一部はクレジットなし、またはNDA（秘密保持契約）の対象となっているため、すべての作品を掲載しているわけではありません。',
+        legal: '© 2026 YMNE. All rights reserved. すべての商標、ロゴ、ブランド名は各権利者に帰属します。これらの使用は、推奨や提携を示すものではありません。',
+        top: 'トップへ戻る ↑',
+        titles: '作品', responsibilities: '担当', engine: 'エンジン', developer: '開発', publisher: 'パブリッシャー', view: 'ゲームページを見る', close: '閉じる'
+      };
+      const EN = {}; $$('[data-t]').forEach(el => EN[el.dataset.t] = el.innerHTML); EN.title = document.title;
+      Object.assign(EN, { responsibilities: 'Responsibilities', engine: 'Engine', developer: 'Developer', publisher: 'Publisher', view: 'View Game Page', close: 'Close' });
+      let lang = 'en';
+      const T = k => lang === 'ja' ? JA[k] : EN[k];
+      const vis = () => $$('[data-t]').filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight * 1.1 });
+      const dl = el => Math.min(Math.max(el.getBoundingClientRect().top, 0), innerHeight) / innerHeight * 220;
+      const fx = (el, from, to, o) => el.animate([from, to], { fill: 'both', easing: 'cubic-bezier(.16,1,.3,1)', ...o });
+      let busy = false;
+      const applyLang = (l, instant) => {
+        const run = () => {
+          lang = l; document.documentElement.lang = l;
+          $$('[data-t]').forEach(el => { el.innerHTML = T(el.dataset.t) });
+          document.title = T('title');
+          $$('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+          if (typeof applyFilter === 'function') applyFilter();
+        };
+        if (instant || reduce) return run();
+        if (busy) return; busy = true;
+        const out = vis().map(el => fx(el, { opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-.35em)', filter: 'blur(5px)' }, { duration: 260, delay: dl(el) }));
+        setTimeout(() => {
+          out.forEach(a => a.cancel()); run();
+          vis().forEach(el => fx(el, { opacity: 0, transform: 'translateY(.5em)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }, { duration: 800, delay: dl(el) }));
+          setTimeout(() => { busy = false }, 900);
+        }, 520);
+      };
+      $('#lang').onclick = () => { const l = lang === 'en' ? 'ja' : 'en'; try { localStorage.setItem('ymne-lang', l) } catch (e) { } applyLang(l) };
       const lerp = (a, b, t) => a + (b - a) * t;
 
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1293,7 +1378,6 @@
           platforms: ['itch'], filterPlats: ['pc'],
           engine: 'Godot Engine', involvement: 'Game Jam · Self Development', developer: 'Ymne Game', publisher: 'Ymne Game',
           heroImage: '', heroVideo: 'Assets/Video/Game/Kanna_Hero.webm',
-          tasks: ['Complete solo game design and programming', 'Player movement physics and level mechanics', 'Audio, sprite animation and game jam release'],
           link: 'https://ymne22.itch.io/kanna-and-lia-the-witch'
         },
         {
@@ -1301,7 +1385,6 @@
           platforms: ['itch'], filterPlats: ['pc'],
           engine: 'Unity Engine 6.0 HDRP', involvement: 'Main Developer', developer: 'Ymne Game', publisher: 'Ymne Game',
           heroImage: 'Assets/Images/Game/HoloAttack_Hero.webp',
-          tasks: ['Full gameplay programming and combo mechanics', 'Unity 6 HDRP visual stylization and destruction effects', 'Game Design of the core gameplay loop'],
           link: 'https://ymne22.itch.io/project-hl-atk'
         },
         {
@@ -1310,7 +1393,6 @@
           engine: 'Unreal Engine 5.5 and 5.6 (Switch 2)', involvement: 'Technical Artist, Graphics Programmer, Additional Narrative Animation',
           developer: 'Dual Effect', publisher: 'PQube',
           heroImage: 'Assets/Images/Game/TormentedSouls2_Hero.webp', logoImage: 'Assets/Images/Game/TormentedSouls2_Logo.webp',
-          tasks: ['Graphics programming, Technical Art pipeline, and rendering optimization', 'Additional Sequence Animation and console profiling', 'Content Update, Shader Work, and Bugfixes'],
           link: 'https://pqube.co.uk/games/tormented-souls-2/'
         },
         {
@@ -1318,7 +1400,6 @@
           platforms: ['ps5', 'xs', 'switch'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch'],
           engine: 'Godot Engine 4.4', involvement: 'Technical Artist & Graphics Programmer', developer: 'Studio Ortica', publisher: 'Dark Product',
           heroImage: 'Assets/Images/Game/LoanShark_Hero.webp', logoImage: 'Assets/Images/Game/LoanShark_Logo.webp',
-          tasks: ['Shader reworks on multiple platforms', 'Godot console renderer optimizations', 'Performance profiling across handheld and console SKUs'],
           link: 'https://www.darkproduct.com/post/loan-shark'
         },
         {
@@ -1326,7 +1407,6 @@
           platforms: ['ps5', 'meta', 'steam'], filterPlats: ['ps', 'ps5', 'vr', 'pc'],
           engine: 'Unity Engine 6.0 HDRP & URP', involvement: 'Technical Artist', developer: 'Wales Interactive', publisher: 'Wales Interactive',
           heroImage: 'Assets/Images/Game/MaidOfSkerVR_Hero.webp', logoImage: 'Assets/Images/Game/MaidOfSkerVR_Logo.webp',
-          tasks: ['VR graphics pipeline and shader optimizations', 'Unity 6 HDRP / URP asset and performance tuning', 'Platform visual fidelity for PSVR2 and Meta Quest'],
           link: 'https://www.walesinteractive.com/maidofskervr'
         },
         {
@@ -1334,7 +1414,6 @@
           platforms: ['ps5', 'xs', 'switch'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch'],
           engine: 'Godot Engine 4.4', involvement: 'Graphics Programmer & 2D Artist', developer: 'Studio Ortica', publisher: 'Dark Product',
           heroImage: 'Assets/Images/Game/BirdsWatching_Hero.webp', logoImage: 'Assets/Images/Game/BirdsWatching_Logo.webp',
-          tasks: ['Custom Godot 4.4 shader pipelines and graphics programming', '2D artwork for Trophy/Activity Icons', 'Console porting and optimization passes'],
           link: 'https://www.darkproduct.com/post/birds-watching'
         },
         {
@@ -1342,7 +1421,6 @@
           platforms: ['ps5', 'steam', 'epic'], filterPlats: ['ps', 'ps5', 'pc'],
           engine: 'Unreal Engine 5.5', involvement: 'Port Art Optimization', developer: 'Agate International & Red Dunes Games', publisher: 'Red Dunes Games',
           heroImage: 'Assets/Images/Game/PortofJumanah_Hero.webp', logoImage: 'Assets/Images/Game/PortOfJumanah_Logo.webp',
-          tasks: ['Port art optimization across target console hardware', 'VFX optimization', 'Shader adjustment and optimization'],
           link: 'https://portofjumanah.agate.id/'
         },
         {
@@ -1350,7 +1428,6 @@
           platforms: ['ps5', 'xs', 'switch1', 'switch2'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch'],
           engine: 'Unity Engine 6', involvement: 'Graphics Programmer', developer: 'Denki', publisher: 'PQube',
           heroImage: 'Assets/Images/Game/SniperDan_Hero.webp', logoImage: 'Assets/Images/Game/SniperDan_Logo.webp',
-          tasks: ['Graphics programming and render feature implementation', 'Multi-platform render pipeline rework for PlayStation, Xbox and Switch', 'Engine shader optimization and new feature integration'],
           link: 'https://pqube.co.uk/games/sniper-dan/'
         },
         {
@@ -1358,7 +1435,6 @@
           platforms: ['steam', 'ps5', 'xs', 'switch'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch', 'pc'],
           engine: 'Unity Engine 6', involvement: 'Graphics Programmer', developer: 'Cloth Cat Games', publisher: 'Curveball Games',
           heroImage: 'Assets/Images/Game/Planted_Hero.webp', logoImage: 'Assets/Images/Game/Planted_Logo.webp',
-          tasks: ['Shader reworks on multiple platforms', 'Console renderer optimizations', 'Performance profiling across handheld and console SKUs'],
           link: 'https://curveball-leisure.com/game/what-do-you-get-when-you-combine-gardening-and-extreme-sports-a-head-to-head-horticultural-combat-game-for-1-4-players-where-gardens-are-arenas-and-players-battle-for-resources-to/'
         },
         {
@@ -1366,7 +1442,6 @@
           platforms: ['android', 'ios'], filterPlats: ['mobile'],
           engine: 'Unreal Engine 5.5', involvement: 'Technical Artist', developer: 'Passion Republic Games', publisher: 'Passion Republic Games',
           heroImage: 'Assets/Images/Game/GigaBash_Hero.webp', logoImage: 'Assets/Images/Game/GigaBash_Logo.webp',
-          tasks: ['Mesh rework for mobile ready assets', 'Shader rework for mobile compatibility', 'VFX Optimization for various mobile target platforms'],
           link: 'https://passionrepublicgames.com/gigabash-mobile/'
         },
         {
@@ -1374,7 +1449,6 @@
           platforms: ['switch2'], filterPlats: ['switch'],
           engine: 'Unreal Engine 5.7', involvement: 'Graphics Programmer', developer: 'Wild Sheep Studio', publisher: 'PQube',
           heroImage: 'Assets/Images/Game/AdorableAdventures_Hero.webp', logoImage: 'Assets/Images/Game/AdorableAdventures_Logo.webp',
-          tasks: ['Game Enigne Engineer for Switch 2', 'Shader Reworks and Optimization', 'Fixing CPU issues and Memory Leaks on Target Platform'],
           link: 'https://pqube.co.uk/games/adorable-adventures/'
         },
         {
@@ -1382,16 +1456,28 @@
           platforms: ['switch', 'switch2'], filterPlats: ['switch'],
           engine: 'Unity Engine 6', involvement: 'Graphics Programmer', developer: 'Gambir Studio', publisher: 'Raw Fury Games',
           heroImage: 'Assets/Images/Game/KuloNiku_Hero.webp', logoImage: 'Assets/Images/Game/KuloNiku_Logo.webp',
-          tasks: ['Render Pipeline Reworks', 'Shader Reworks and Optimization', 'Fixing CPU issues and Memory Leaks on Target Platform'],
           link: 'https://www.nintendo.com/us/store/products/kuloniku-bowl-up-switch-2/'
         },
         {
-          id: 13, title: 'They Are Here: Alien Abduction Horror', section: 'UPCOMING', year: 'UPCOMING', month: 11, releaseDate: 'TBA', status: 'Announced', upcoming: true,
+          id: 13, title: 'Everholm | Console Edition', year: 2027, month: 01, releaseDate: '07 Jan 2027', status: 'Upcoming',
+          platforms: ['switch', 'ps5', 'xs'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch'],
+          engine: 'Unity Engine 6', involvement: 'Porting Programmer', developer: 'Chonky Load', publisher: 'Indie.io',
+          heroImage: 'Assets/Images/Game/Everholm_Hero.webp', logoImage: 'Assets/Images/Game/Everholm_Logo.webp',
+          link: 'https://www.indie.io/games/everholm/'
+        },
+        {
+          id: 14, title: 'They Are Here: Alien Abduction Horror', section: 'UPCOMING', year: 'UPCOMING', month: 04, releaseDate: 'TBA', status: 'Announced', upcoming: true,
           platforms: ['ps5', 'xs', 'switch', 'steam'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch', 'pc'],
           engine: 'Unreal Engine 4.27', involvement: 'Technical Artist', developer: 'DEKLAZON', publisher: 'PQube',
           heroImage: 'Assets/Images/Game/TheyAreHere_Hero.webp', logoImage: 'Assets/Images/Game/TheyAreHere_Logo.webp',
-          tasks: ['Console visual profiling and memory optimization', 'Lighting and shader adjustments', 'Cross-platform technical art validation'],
           link: 'https://pqube.co.uk/games/theyarehere/'
+        },
+        {
+          id: 15, title: 'Kitaria Fables 2', section: 'UPCOMING', year: 'UPCOMING', month: 04, releaseDate: 'TBA', status: 'Announced', upcoming: true,
+          platforms: ['ps5', 'xs', 'switch', 'switch2', 'steam'], filterPlats: ['ps', 'ps5', 'xbox', 'xs', 'switch', 'pc'],
+          engine: 'Unity Engine 6', involvement: 'Additional Game Programmer & Technical Artist', developer: 'Secret Level Studios, Twin Hearts', publisher: 'PQube',
+          heroImage: 'Assets/Images/Game/KitariaFables2_Hero.webp', logoImage: 'Assets/Images/Game/KitariaFables2_Logo.webp',
+          link: 'https://pqube.co.uk/games/kitaria-fables-2/'
         }
       ];
 
@@ -1485,7 +1571,7 @@
             if (ok) n++;
           });
           sec.classList.toggle('hidden', n === 0);
-          sec.querySelector('.year-count').textContent = String(n).padStart(2, '0') + (n === 1 ? ' title' : ' titles');
+          sec.querySelector('.year-count').textContent = String(n).padStart(2, '0') + (lang === 'ja' ? ' ' + JA.titles : (n === 1 ? ' title' : ' titles'));
           const navA = navEl.querySelector(`a[data-year="${sec.dataset.year}"]`);
           if (navA) navA.classList.toggle('gone', n === 0);
           total += n;
@@ -1502,6 +1588,7 @@
         applyFilter();
       });
       applyFilter();
+      try { const sl = localStorage.getItem('ymne-lang'); if (sl === 'ja' || (!sl && /^ja/i.test(navigator.language || ''))) applyLang('ja', true) } catch (e) { }
 
       /* Detail panel */
       const panel = $('#panel'), overlay = $('#overlay');
@@ -1530,33 +1617,30 @@
               </div>
             </div>
             <div class="panel-content">
-              <button class="panel-close" id="closeBtn" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+              <button class="panel-close" id="closeBtn" aria-label="${T('close')}"><span class="material-symbols-outlined">close</span></button>
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
                   <span class="panel-status"><span class="status-dot ${g.status === 'Demo' ? 'demo' : ''}"></span>${g.status}</span>
                   <span style="font-size:12px;color:var(--mute);">${g.releaseDate || (MONTHS[g.month - 1] + ' ' + g.year)}</span>
                 </div>
-                <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mute);margin-bottom:4px;">Responsibilities</p>
+                <p style="font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mute);margin-bottom:4px;">${T('responsibilities')}</p>
                 <h4 style="font-family:'Dela Gothic One',sans-serif;font-size:18px;font-weight:400;margin-bottom:14px;">${g.involvement}</h4>
-                <ul class="panel-tasks">
-                  ${g.tasks.map(t => `<li>${t}</li>`).join('')}
-                </ul>
                 <dl class="panel-specs">
                   <div class="spec-row">
-                    <dt>Platform</dt>
+                    <dt>${T('platform')}</dt>
                     <dd style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                       ${g.platforms.map(k => `<span style="display:inline-flex;align-items:center;gap:4px;">${platIcons([k])} ${PLATFORMS[k]?.label || k}</span>`).join('')}
                     </dd>
                   </div>
                   <div class="spec-row">
-                    <dt>Engine</dt>
+                    <dt>${T('engine')}</dt>
                     <dd>${g.engine}</dd>
                   </div>
-                  ${g.developer ? `<div class="spec-row"><dt>Developer</dt><dd>${g.developer}</dd></div>` : ''}
-                  ${g.publisher ? `<div class="spec-row"><dt>Publisher</dt><dd>${g.publisher}</dd></div>` : ''}
+                  ${g.developer ? `<div class="spec-row"><dt>${T('developer')}</dt><dd>${g.developer}</dd></div>` : ''}
+                  ${g.publisher ? `<div class="spec-row"><dt>${T('publisher')}</dt><dd>${g.publisher}</dd></div>` : ''}
                 </dl>
               </div>
-              ${g.link ? `<a href="${g.link}" target="_blank" rel="noopener noreferrer" class="btn-all"><span>View Game Page</span><b>→</b></a>` : ''}
+              ${g.link ? `<a href="${g.link}" target="_blank" rel="noopener noreferrer" class="btn-all"><span>${T('view')}</span><b>→</b></a>` : ''}
             </div>
           </div>`;
 

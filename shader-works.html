@@ -7,7 +7,7 @@
   <title>YMNE SHADERWORKS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Jost:wght@300;400;500;600&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Jost:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0"
@@ -268,6 +268,45 @@
       transition: background .3s, color .3s, border-color .3s;
     }
 
+    .hbtn.lang {
+      width: auto;
+      min-width: 42px;
+      padding: 0 14px;
+      font-size: 11px;
+      letter-spacing: .08em
+    }
+
+    .hbtn.lang b {
+      font-weight: 600;
+      opacity: .4;
+      transition: opacity .3s
+    }
+
+    .hbtn.lang b.on {
+      opacity: 1
+    }
+
+    .hbtn.lang i {
+      font-style: normal;
+      opacity: .4;
+      margin: 0 1px
+    }
+
+    html[lang="ja"] body,
+    html[lang="ja"] .btn-all,
+    html[lang="ja"] .page-tag,
+    html[lang="ja"] .count-pill,
+    html[lang="ja"] .nda-note,
+    html[lang="ja"] .side,
+    html[lang="ja"] footer {
+      font-family: 'Jost', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif
+    }
+
+    html[lang="ja"] .menu a b {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+      font-weight: 700
+    }
+
     .hbtn:hover {
       background: var(--ink);
       color: var(--bg);
@@ -473,6 +512,27 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 20px;
+    }
+
+    .nda-note {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid rgba(220, 38, 38, .35);
+      border-left: 3px solid #dc2626;
+      background: rgba(220, 38, 38, .08);
+      padding: 14px 18px;
+      margin-bottom: clamp(28px, 4vw, 48px);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .nda-note .material-symbols-outlined {
+      font-size: 18px;
+      color: #dc2626;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .page-tag {
@@ -918,7 +978,7 @@
       <svg viewBox="0 0 24 24">
         <path d="M19 12H5M12 19l-7-7 7-7" />
       </svg>
-      <span>Main</span>
+      <span data-t="back">Main</span>
     </a>
     <div class="nav-actions">
       <button class="hbtn theme" id="theme" aria-label="Toggle theme">
@@ -931,29 +991,35 @@
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
         </svg>
       </button>
+      <button class="hbtn lang" id="lang" aria-label="Language / 言語"><b class="on" data-l="en">EN</b><i>/</i><b
+          data-l="ja">日本語</b></button>
       <button class="hbtn" id="burger" aria-label="Menu"><span class="burger"><i></i><i></i></span></button>
     </div>
   </header>
 
   <div class="menu" id="menu">
-    <a href="index.html"><em>01</em><b>MAIN</b></a>
-    <a href="game-works.html"><em>02</em><b>GAMEWORKS</b></a>
-    <a href="shader-works.html"><em>03</em><b>SHADER WORKS</b></a>
-    <a href="artworks.html"><em>04</em><b>ARTWORKS</b></a>
+    <a href="index.html"><em>01</em><b data-t="mMain">MAIN</b></a>
+    <a href="game-works.html"><em>02</em><b data-t="mGame">GAMEWORKS</b></a>
+    <a href="shader-works.html"><em>03</em><b data-t="mShader">SHADER WORKS</b></a>
+    <a href="artworks.html"><em>04</em><b data-t="mArt">ARTWORKS</b></a>
   </div>
 
   <div class="side l"><span id="cI">01</span> <span>/</span> <span id="tI">19</span></div>
-  <div class="side r">Scroll Down <div class="prog"><i id="sprog"></i></div>
+  <div class="side r"><span data-t="scrollDown">Scroll Down</span> <div class="prog"><i id="sprog"></i></div>
   </div>
 
   <main>
+    <div class="nda-note rv">
+      <span class="material-symbols-outlined">lock</span>
+      <p data-t="nda">Most of work is covered by NDA and cannot be released, and some of it is not shown here. Work under NDA is mostly engine modification on Unreal Engine and Godot Engine, or custom render pipeline modification for Unity Engine, depending on the project. The content itself cannot be shared. This section mostly shares work that can be shared.</p>
+    </div>
     <section class="page-head rv">
       <div>
-        <p class="page-tag">Graphics Programming &amp; Visual Effects</p>
-        <h1 class="page-title">SHADERWORKS</h1>
+        <p class="page-tag" data-t="tag">Graphics Programming &amp; Visual Effects</p>
+        <h1 class="page-title" data-t="h1">SHADERWORKS</h1>
       </div>
       <div>
-        <span class="count-pill"><b id="count">19</b> Projects</span>
+        <span class="count-pill"><b id="count">19</b> <span data-t="projects">Projects</span></span>
       </div>
     </section>
 
@@ -962,10 +1028,10 @@
 
   <footer>
     <div>
-      <small>© 2026 YMNE. All rights reserved. All trademarks, logos, and brand names are the property of their
+      <small data-t="legal">© 2026 YMNE. All rights reserved. All trademarks, logos, and brand names are the property of their
         respective owners. Use of these marks does not imply endorsement or affiliation.</small>
     </div>
-    <a href="#top" id="backToTop">Back to top ↑</a>
+    <a href="#top" id="backToTop" data-t="top">Back to top ↑</a>
   </footer>
 
   <!-- Blog Modal -->
@@ -973,17 +1039,16 @@
     <div class="blog-window">
       <div class="blog-bar">
         <button class="blog-bar-btn" id="blogCloseBtn"><span class="material-symbols-outlined"
-            style="font-size:16px;">arrow_back</span>Back</button>
+            style="font-size:16px;">arrow_back</span><span data-t="blogBack">Back</span></button>
         <span class="blog-title" id="blogTitle"></span>
         <button class="blog-bar-btn" id="blogExternalBtn"><span class="material-symbols-outlined"
-            style="font-size:16px;">open_in_new</span>Open in Tab</button>
+            style="font-size:16px;">open_in_new</span><span data-t="blogOpen">Open in Tab</span></button>
       </div>
       <div class="blog-iframe-wrap">
         <iframe id="blogIframe" class="blog-iframe" src="about:blank" title="Article"></iframe>
         <div id="blogLoading" class="blog-loading">
           <div class="blog-spinner"></div>
-          <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);">Loading
-            Article...</span>
+          <span style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);" data-t="loading">Loading Article...</span>
         </div>
       </div>
     </div>
@@ -1225,9 +1290,9 @@
 
         let btn = '';
         if (isBlog) {
-          btn = `<button type="button" class="btn-all js-open-blog"><span>Read Article</span><b>→</b></button>`;
+          btn = `<button type="button" class="btn-all js-open-blog"><span data-t="read">Read Article</span><b>→</b></button>`;
         } else if (isExternal) {
-          btn = `<a href="${e.href}" target="_blank" rel="noopener noreferrer" class="btn-all"><span>View Repository</span><b>→</b></a>`;
+          btn = `<a href="${e.href}" target="_blank" rel="noopener noreferrer" class="btn-all"><span data-t="repo">View Repository</span><b>→</b></a>`;
         }
 
         const art = document.createElement('article');
@@ -1274,6 +1339,40 @@
 
         feed.appendChild(art);
       });
+
+      const JA = {
+        title: 'YMNE シェーダー作品',
+        back: 'ホーム', mMain: 'ホーム', mGame: 'ゲーム制作', mShader: 'シェーダー作品', mArt: 'イラスト',
+        scrollDown: 'スクロール', tag: 'グラフィックスプログラミング＆ビジュアルエフェクト', h1: 'シェーダー作品', projects: '作品',
+        nda: '制作物の多くはNDA（秘密保持契約）の対象となっているため公開できず、ここに掲載していないものもあります。NDA対象の案件は、主にUnreal EngineやGodot Engineのエンジン改修、またはUnity Engineのカスタムレンダーパイプラインの改修で、プロジェクトに応じて内容は異なりますが、その内容自体は公開できません。このセクションでは、主に公開可能な作品を紹介しています。',
+        legal: '© 2026 YMNE. All rights reserved. すべての商標、ロゴ、ブランド名は各権利者に帰属します。これらの使用は、推奨や提携を示すものではありません。',
+        top: 'トップへ戻る ↑',
+        blogBack: '戻る', blogOpen: '新しいタブで開く', loading: '記事を読み込み中...', read: '記事を読む', repo: 'リポジトリを見る'
+      };
+      const EN = {}; $$('[data-t]').forEach(el => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.innerHTML }); EN.title = document.title;
+      let lang = 'en';
+      const vis = () => $$('[data-t]').filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight * 1.1 });
+      const dl = el => Math.min(Math.max(el.getBoundingClientRect().top, 0), innerHeight) / innerHeight * 220;
+      const fx = (el, from, to, o) => el.animate([from, to], { fill: 'both', easing: 'cubic-bezier(.16,1,.3,1)', ...o });
+      let busy = false;
+      const applyLang = (l, instant) => {
+        const run = () => {
+          lang = l; document.documentElement.lang = l;
+          $$('[data-t]').forEach(el => { el.innerHTML = l === 'ja' ? JA[el.dataset.t] : EN[el.dataset.t] });
+          document.title = l === 'ja' ? JA.title : EN.title;
+          $$('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+        };
+        if (instant || reduce) return run();
+        if (busy) return; busy = true;
+        const out = vis().map(el => fx(el, { opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-.35em)', filter: 'blur(5px)' }, { duration: 260, delay: dl(el) }));
+        setTimeout(() => {
+          out.forEach(a => a.cancel()); run();
+          vis().forEach(el => fx(el, { opacity: 0, transform: 'translateY(.5em)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }, { duration: 800, delay: dl(el) }));
+          setTimeout(() => { busy = false }, 900);
+        }, 520);
+      };
+      $('#lang').onclick = () => { const l = lang === 'en' ? 'ja' : 'en'; try { localStorage.setItem('ymne-lang', l) } catch (e) { } applyLang(l) };
+      try { const sl = localStorage.getItem('ymne-lang'); if (sl === 'ja' || (!sl && /^ja/i.test(navigator.language || ''))) applyLang('ja', true) } catch (e) { }
 
       /* Scroll reveal */
       const io = new IntersectionObserver(es => es.forEach(e => {
