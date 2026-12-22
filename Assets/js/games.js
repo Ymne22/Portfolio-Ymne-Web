@@ -46,7 +46,7 @@ const GAMES = [
     id: 7, type: 'port', logoPos: 'center', title: 'Port of Jumanah', year: 2026, month: 9, releaseDate: '7 Sep 2026', status: 'Released',
     platforms: ['ps5', 'steam', 'epic'], filterPlats: ['ps', 'ps5', 'pc'],
     engine: 'Unreal Engine 5.5', involvement: 'Port Art Optimization', developer: 'Agate International & Red Dunes Games', publisher: 'Red Dunes Games',
-    heroImage: 'Assets/Images/Game/PortofJumanah_Hero.webp', logoImage: 'Assets/Images/Game/PortOfJumanah_Logo.webp',
+    heroImage: 'Assets/Images/Game/PortofJumanah_Hero.webp', logoImage: 'Assets/Images/Game/PortofJumanah_Logo.webp',
     link: 'https://portofjumanah.agate.id/'
   },
   {

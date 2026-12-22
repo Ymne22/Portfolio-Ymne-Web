@@ -965,14 +965,18 @@
 
     .lw-bg {
       position: absolute;
-      inset: -40px;
+      left: -40px;
+      right: -40px;
+      top: -20%;
+      height: 140%;
       z-index: -2;
       background-size: cover;
       background-position: center;
       filter: blur(28px) saturate(1.5) contrast(1.1);
       opacity: 0;
-      transform: scale(1.1);
-      transition: opacity 1.2s var(--out)
+      transform: translateY(var(--ty, 0px)) scale(var(--sc, 1.1));
+      transition: opacity 1.2s var(--out);
+      will-change: transform
     }
 
     .lw-bg.on {
@@ -2299,7 +2303,7 @@
         hvw.style.opacity = (hvA * HV_OPACITY).toFixed(3);
         drawGrid(sy, fr, hvA);
         if (!reduce) {
-          $$('.bg').forEach(b => { const r = b.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); b.style.setProperty('--ty', ((k - .5) * 200).toFixed(1) + 'px'); b.style.setProperty('--sc', (1.15 + k * .22).toFixed(3)) });
+          $$('.bg, .lw-bg').forEach(b => { const r = b.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); b.style.setProperty('--ty', ((k - .5) * 200).toFixed(1) + 'px'); b.style.setProperty('--sc', (1.15 + k * .22).toFixed(3)) });
           $$('.fs .pn').forEach(p => { const r = p.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1) - .5; p.style.translate = `0 ${(-k * 60).toFixed(1)}px` });
         }
         requestAnimationFrame(loop);
